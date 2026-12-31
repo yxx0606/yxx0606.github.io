@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Driftlight · 命运的指引</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--cream:#eee2cc;--silver:#e6e4fe;--line:#d5c3a257}
+body{margin:0;color:var(--cream);background:#0b0918;font-family:"PingFang SC","Microsoft YaHei",sans-serif;overscroll-behavior:none}
+button{margin:0;color:inherit;appearance:none;font:inherit;cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:1px solid var(--silver);outline-offset:5px}
+#table{position:relative;isolation:isolate;width:100%;height:100vh;height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none;
+--head:clamp(48px,9.1vh,106px);--foot:clamp(112px,16vh,166px);--cardH:min(68vh,54vw);--cardW:calc(var(--cardH)*.5628);display:block}
+.cloth,.cloth img,.cloth:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cloth{z-index:-5}
+.cloth img{filter:saturate(.86) brightness(.91)}
+.cloth:after{content:"";background:radial-gradient(ellipse 42% 67% at 50% 45%,#5842851e,transparent 90%),linear-gradient(0deg,#0705179c,transparent 27%,transparent 87%,#03041340)}
+.candle{display:block;position:absolute;translate:-50% -50%;border-radius:50%;background:radial-gradient(ellipse closest-side,#ffe3b46b 1%,#ffd4ac35 18%,#ec985913 42%,transparent 99%);mix-blend-mode:screen;animation:light 3.1s ease-in-out infinite alternate}
+.c1{top:6%;left:6.55%;width:16%;height:30%}.c2{top:11.3%;left:85.5%;width:11%;height:21%;animation-delay:-1.6s}.c3{top:19.4%;left:90.9%;width:12%;height:22%;animation-delay:-2.9s}
+@keyframes light{0%,23%,60%,100%{opacity:.6;scale:.86}12%,39%,67%{opacity:.92;scale:1}49%,84%{opacity:.75;scale:.92}}
+header,footer,#hint,.choices,.finish,.nav{display:flex;align-items:center;justify-content:center}
+header{gap:15px;z-index:2;pointer-events:none;align-self:center;color:#f2dfc4;text-shadow:0 2px 8px #03020d}
+h1{font:400 clamp(14px,1.9vh,24px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:.31em;text-indent:.31em;margin:0}
+header i{width:clamp(28px,4.9vw,80px);height:1px;position:relative;background:linear-gradient(90deg,transparent,#e1cb9fa6 77%,transparent)}
+header i:last-child{transform:scaleX(-1)}
+header i:after{content:"";position:absolute;right:0;top:-6px;width:9px;height:13px;background:#e9d7b8;clip-path:polygon(50% 0,63% 40%,100% 50%,63% 60%,50% 100%,37% 60%,0 50%,37% 40%)}
+@media(max-aspect-ratio:4/5){
+ .cloth{background:radial-gradient(ellipse at 50% 42%,#271c4a 0%,#16112f 52%,#0a091a 92%)}
+ .cloth img,.cloth .floor{position:absolute;left:0;width:100%;height:72vw;object-fit:fill}
+ .cloth img{top:0;mask-image:linear-gradient(black 0 39%,transparent 91%)}
+ .cloth img.floor{top:auto;bottom:0;mask-image:linear-gradient(transparent 22%,black 80%)}
+ .c1{top:4.32vw;height:22vw}.c2{top:8.13vw;height:15vw}.c3{top:13.968vw;height:16vw}
+ #table{--head:clamp(58px,10dvh,13vh);--foot:clamp(110px,18dvh,168px)}
+}
+@media(min-aspect-ratio:4/5){.cloth .floor{display:none}}
+
+[hidden]{display:none!important}
+body{overflow:hidden}
+#intro{width:100%;height:100vh;height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 50%,#100f22,#070b14 62%)}
+#table{animation:arrive .65s both cubic-bezier(.22,.7,.16,1)}
+@keyframes arrive{from{transform:scale(1.05);opacity:0}to{transform:none;opacity:1}}
+header{position:absolute;top:6.7%;width:100%;transform:translateY(-50%)}
+#stage,#glow,#frame,#shadows,#frame canvas{position:absolute;inset:0;width:100%;height:100%}
+#stage{isolation:isolate;touch-action:none;overflow:hidden}
+#glow{background:radial-gradient(ellipse 46% 46% at 50% 46%,#ac92ff22,transparent);pointer-events:none}
+#frame,#shadows{pointer-events:none}
+#shadows i{position:absolute;top:0;left:0;display:block;border-radius:6%;background:#03010e;filter:blur(clamp(8px,1.8vh,18px));will-change:transform,opacity}
+#stage button,#revealed{position:absolute;left:0;top:0;z-index:1;border-radius:4.5%/2.5%;touch-action:none}
+#stage button:focus-visible{outline:1px solid #dfd2ff;outline-offset:7px}
+#revealed{cursor:default}
+footer{position:absolute;width:100%;height:max(15%,100px);bottom:max(2%,env(safe-area-inset-bottom));gap:clamp(8px,1.8vh,23px);flex-direction:column;pointer-events:none;justify-content:center}
+#hint{margin:0;letter-spacing:.16em;text-align:center;font:400 clamp(16px,2.24vh,24px)/1.35 "Kaiti SC","STKaiti",KaiTi,serif;color:#eee5ff;text-shadow:0 0 14px #8c67da,0 1px 3px #0b0714}
+#table[data-phase="result"] #hint{font:italic 400 clamp(20px,3vh,32px)/1 Georgia,serif;letter-spacing:.07em;color:#f0e5cc}
+.actions{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,38px)}
+.actions button{pointer-events:auto;letter-spacing:.14em;color:#d3c8e2;display:inline-flex;align-items:center;gap:8px;font-size:clamp(12px,1.4vh,16px);padding:11px 9px;min-height:42px;transition:color .2s,background .2s}
+.actions button:hover{color:white;text-shadow:0 0 12px #cbabff}
+.actions #again{border:1px solid #d2bcec69;border-radius:40px;padding:10px 22px;background:#19132899}
+.actions #again:hover{background:#8f76ca44}
+.sheet{position:absolute;top:0;left:0;border-radius:4.4% / 2.5%;overflow:hidden;box-shadow:0 0 0 1px #babae0,0 3px 8px #06031054;background:#130f23}
+.sheet img{width:100%;height:100%;display:block;filter:grayscale(.94)}
+.sheet.front img{filter:none}
+.sheet:after,.sheet i{content:"";position:absolute;inset:0;mix-blend-mode:color-dodge;background:linear-gradient(120deg,transparent calc(var(--shine) - 24%),#bdc8ff70 var(--shine),transparent calc(var(--shine) + 20%))}
+.sheet i{opacity:var(--signal);background:conic-gradient(from var(--phase) at 50% 33.6%,#8ad9ff,#f7b2ff,#94d9ff,#96ffe7,#c2b9ff,#8ad9ff);mix-blend-mode:color;mask-image:radial-gradient(ellipse 25% 14% at 50% 33.6%,black 68%,transparent)}
+.sheet.front i{mask-image:radial-gradient(ellipse 9% 3.3% at 50% 78%,black 80%,transparent)}
+@media(max-width:610px){header h1{font-size:13px;letter-spacing:.22em}header{gap:8px}footer{bottom:max(4%,env(safe-area-inset-bottom))}}
+@media(max-height:540px){header h1{font-size:12px}footer{height:17%;bottom:1%;gap:2px}#hint,#table[data-phase=result] #hint{font-size:15px}.actions button,.actions #again{font-size:11px;min-height:30px;padding:6px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.zn-wrap{display:flex;align-items:center;justify-content:center;margin:clamp(32px,4.7vw,78px) auto 0;scroll-margin-top:62vh}
+.zn-note{display:inline-flex;align-items:center;justify-content:center;isolation:isolate;position:relative;line-height:1.85;background:none;border:0;padding:12px 0;min-height:52px;white-space:nowrap;cursor:pointer;color:#dfcfff;font:400 clamp(13px,4vw,21px)/1.8 "STXingkai","华文行楷","Kaiti SC","STKaiti","KaiTi","楷体",cursive;letter-spacing:.055em;-webkit-tap-highlight-color:transparent}
+.zn-words{font-family:"STXingkai","华文行楷","Kaiti SC","STKaiti","KaiTi","楷体",cursive;position:relative;display:inline-block;transform:rotate(-1.75deg) skewX(-5deg);text-shadow:0 0 7px #cea6ff91,0 0 19px #9e67ff95;animation:zn-glow 3.7s ease-in-out infinite;transition:filter .4s}
+.zn-words em{font:inherit;position:relative;color:#f2e3ff}
+.zn-words svg{position:absolute;top:100%;left:-2%;width:103%;height:.51em;overflow:visible;opacity:.77}
+.zn-note::before,.zn-note::after{content:"";flex:none;width:.66em;height:1em;transform:translateY(.18em);margin-right:.95em;background:#e7d8ff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 57%,50% 100%,40% 57%,0% 50%,40% 40%);animation:zn-star 3.1s ease-in-out infinite}
+.zn-note::after{margin:0 0 0 .55em;transform:translateY(-.55em);animation-delay:-1.2s}
+.zn-note:hover .zn-words,.zn-note:focus-visible .zn-words{filter:drop-shadow(0 0 6px #b282ff) brightness(1.26)}
+.zn-dialog[open]{margin:0;display:block;inset:0;position:fixed;width:100%;height:100%;max-width:none;max-height:none;border:none;padding:0;overflow:hidden;background:#0c0919;animation:zn-enter .52s cubic-bezier(.2,.7,.3,1)}
+.zn-dialog::backdrop{background:#080715eb}.zn-dialog iframe{display:block;border:0;width:100%;height:100%}
+@keyframes zn-enter{from{opacity:0;transform:scale(1.045)}to{opacity:1;transform:none}}
+@keyframes zn-glow{0%,100%{opacity:.78;text-shadow:0 0 5px #ceb1ff7d,0 0 12px #ad73ff70}44%,56%{opacity:1;text-shadow:0 0 6px #dabfffdb,0 0 16px #a25bfd,0 0 32px #a665ffbd}50%{opacity:.91}}
+@keyframes zn-star{0%,100%{scale:.65;opacity:.38}52%{scale:1.04;opacity:1}}
+@media(max-width:430px){.zn-note{letter-spacing:0}.zn-note:before{margin-right:.45em}.zn-note:after{margin-left:.1em}}
+@media(prefers-reduced-motion:reduce){.zn-note::before,.zn-note::after,.zn-words,.zn-dialog[open]{animation:none}}
+</style>
+</head>
+<body>
+<!--INTRO-->
+<main id="table" aria-label="星座牌桌">
+  <div class="cloth" aria-hidden="true">
+    <img id="tabletop" alt="" draggable="false"><i class="candle c1"></i><i class="candle c2"></i><i class="candle c3"></i>
+  </div>
+  <header><i></i><h1>DRIFTLIGHT</h1><i></i></header>
+  <div id="stage">
+    <div id="glow"></div>
+    <div id="shadows" aria-hidden="true"></div>
+    <div id="frame" aria-hidden="true"></div>
+    <button hidden id="deal" type="button" aria-label="点击牌堆洗牌"></button>
+    <button hidden class="pick" type="button" aria-label="翻开左边的牌"></button>
+    <button hidden class="pick" type="button" aria-label="翻开中间的牌"></button>
+    <button hidden class="pick" type="button" aria-label="翻开右边的牌"></button>
+    <div hidden id="revealed" role="img"></div>
+  </div>
+  <footer>
+    <p id="hint" role="status" aria-live="polite">正在铺开牌桌…</p>
+    <div class="actions">
+      <button id="again" type="button" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>重新洗牌</button>
+      <button id="leave" type="button">返回作品</button>
+    </div>
+  </footer>
+</main>
+<script id="art" type="application/json">["back.webp","aries.webp","taurus.webp","gemini.webp","cancer.webp","leo.webp","virgo.webp","libra.webp","scorpio.webp","sagittarius.webp","capricorn.webp","aquarius.webp","pisces.webp","table.webp"]</script>
+<script src="./deck.js"></script>
+</body></html>
