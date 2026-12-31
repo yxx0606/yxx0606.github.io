@@ -46,7 +46,12 @@ header{position:absolute;top:6.7%;width:100%;transform:translateY(-50%)}
 #frame,#shadows{pointer-events:none}
 #shadows i{position:absolute;top:0;left:0;display:block;border-radius:6%;background:#03010e;filter:blur(clamp(8px,1.8vh,18px));will-change:transform,opacity}
 #stage button,#revealed{position:absolute;left:0;top:0;z-index:1;border-radius:4.5%/2.5%;touch-action:none}
-#stage button:focus-visible{outline:1px solid #dfd2ff;outline-offset:7px}
+#stage button:focus,#stage button:focus-visible{outline:none;box-shadow:none}
+#table.keys #stage button:focus-visible::after{content:"✦";position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);color:#f5e9ff;font-size:17px;text-shadow:0 0 8px #ba88ff}
+#sound{display:flex;align-items:center;justify-content:center;position:absolute;z-index:4;top:max(15px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));height:44px;width:44px;color:#efe6d8;opacity:.9;filter:drop-shadow(0 1px 4px #08020d)}
+#sound:hover{color:#fff;opacity:1}
+#sound[aria-pressed=true] .muted,#sound[aria-pressed=false] .sound-on{display:none}
+@media(max-width:600px){#sound{top:max(5px,env(safe-area-inset-top));right:5px}#sound svg{width:19px}}
 #revealed{cursor:default}
 footer{position:absolute;width:100%;height:max(15%,100px);bottom:max(2%,env(safe-area-inset-bottom));gap:clamp(8px,1.8vh,23px);flex-direction:column;pointer-events:none;justify-content:center}
 #hint{margin:0;letter-spacing:.16em;text-align:center;font:400 clamp(16px,2.24vh,24px)/1.35 "Kaiti SC","STKaiti",KaiTi,serif;color:#eee5ff;text-shadow:0 0 14px #8c67da,0 1px 3px #0b0714}
@@ -89,6 +94,11 @@ footer{position:absolute;width:100%;height:max(15%,100px);bottom:max(2%,env(safe
     <img id="tabletop" alt="" draggable="false"><i class="candle c1"></i><i class="candle c2"></i><i class="candle c3"></i>
   </div>
   <header><i></i><h1>DRIFTLIGHT</h1><i></i></header>
+  <button type="button" id="sound" aria-label="牌桌声音" aria-pressed="true" title="静音">
+    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 4.5 5.9 9H3v6h2.9l5.1 4.5z"/><path class="sound-on" d="M15 8.5q3.6 3.5 0 7M18 5q7 7 0 14"/><path class="muted" d="m16 9 6 6m-6 0 6-6"/>
+    </svg>
+  </button>
   <div id="stage">
     <div id="glow"></div>
     <div id="shadows" aria-hidden="true"></div>
@@ -107,6 +117,6 @@ footer{position:absolute;width:100%;height:max(15%,100px);bottom:max(2%,env(safe
     </div>
   </footer>
 </main>
-<script id="art" type="application/json">["back.webp","aries.webp","taurus.webp","gemini.webp","cancer.webp","leo.webp","virgo.webp","libra.webp","scorpio.webp","sagittarius.webp","capricorn.webp","aquarius.webp","pisces.webp","table.webp"]</script>
-<script src="./deck.js"></script>
+<script id="art" type="application/json">["back.webp","aries.webp","taurus.webp","gemini.webp","cancer.webp","leo.webp","virgo.webp","libra.webp","scorpio.webp","sagittarius.webp","capricorn.webp","aquarius.webp","pisces.webp","table.webp","moon-loop.mp3","riffle.mp3"]</script>
+<script src="./deck.js?v=moon2"></script>
 </body></html>
